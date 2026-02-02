@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); /* Green gradient background */
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        /* More decorative floating elements (jungle theme) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        .vine1, .vine2 {
+            position: absolute;
+            background: linear-gradient(to bottom, #388E3C, #1B5E20);
+            border-radius: 10px;
+            opacity: 0.7;
+        }
+        .vine1 {
+            top: 20%;
+            left: 5%;
+            width: 20px;
+            height: 200px;
+            transform: rotate(15deg);
+            animation: sway 4s ease-in-out infinite;
+        }
+        .vine2 {
+            bottom: 20%;
+            right: 5%;
+            width: 15px;
+            height: 150px;
+            transform: rotate(-10deg);
+            animation: sway 5s ease-in-out infinite reverse;
+        }
+        .butterfly {
+            position: absolute;
+            font-size: 2em;
+            animation: flutter 8s linear infinite;
+            pointer-events: none;
+        }
+        .butterfly:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+        .butterfly:nth-child(2) { top: 25%; right: 15%; animation-delay: 2s; }
+        .butterfly:nth-child(3) { bottom: 30%; left: 25%; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(15deg) scaleY(1); }
+            50% { transform: rotate(20deg) scaleY(1.1); }
+        }
+        @keyframes flutter {
+            0% { transform: translateX(0) translateY(0) rotate(0deg); }
+            25% { transform: translateX(50px) translateY(-20px) rotate(10deg); }
+            50% { transform: translateX(100px) translateY(0) rotate(0deg); }
+            75% { transform: translateX(150px) translateY(-20px) rotate(-10deg); }
+            100% { transform: translateX(200px) translateY(0) rotate(0deg); }
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            to { text-shadow: 0 0 10px rgba(255,255,255,0.5), 2px 2px 4px rgba(0,0,0,0.3); }
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        button {
+            background: linear-gradient(45deg, #8BC34A, #689F38); /* Light green gradient for button */
+            border: none;
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            border-radius: 50px 20px 50px 20px; /* Rounded shape */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .goBtn::before {
+            content: '🦁'; /* Lion emoji for Go buttons */
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        #enterBtn::before {
+            content: '🐘'; /* Elephant emoji for the Enter button */
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        button:hover {
+            transform: scale(1.1) rotate(5deg); /* Fun hover effect */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+        #goBtn1 {
+            display: block;
+        }
+        #goBtn2 {
+            display: none;
+        }
+        #enterBtn {
+            display: none;
+        }
+        #resetBtn {
+            display: none;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #FF5722, #D84315); /* Orange gradient for reset */
+        }
+        #resetBtn::before {
+            content: '🔄'; /* Reset emoji */
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        #display {
+            display: none;
+            margin-top: 30px;
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+        #display.show {
+            opacity: 1;
+        }
+        p {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px); /* Subtle glass effect */
+            position: relative;
+            overflow: hidden;
+        }
+        p::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 2s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        /* Confetti effect on reveal */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            animation: fall 3s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        /* Sound toggle */
+        #soundToggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: background 0.3s;
+        }
+        #soundToggle:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="vine1"></div>
+    <div class="vine2"></div>
+    <div class="butterfly">🦋</div>
+    <div class="butterfly">🦋</div>
+    <div class="butterfly">🦋</div>
+    <button id="soundToggle">🔊</button>
+    <h1>Welcome</h1>
+    <div class="button-container">
+        <button id="goBtn1" class="goBtn">Go</button>
+        <button id="goBtn2" class="goBtn">Go</button>
+        <button id="enterBtn">Enter</button>
+    </div>
+    <button id="resetBtn">Reset</button>
+    <div id="display">
+        <p>chl chomu</p>
+    </div>
+
+    <audio id="jungleSound" loop>
+        <source src="https://www.soundjay.com/misc/sounds/jungle-ambience.mp3" type="audio/mpeg">
+        <!-- Fallback: Replace with a local or free sound file if needed -->
+    </audio>
+
+    <script>
+        const soundToggle = document.getElementById('soundToggle');
+        const jungleSound = document.getElementById('jungleSound');
+        let soundOn = false;
+
+        soundToggle.addEventListener('click', function() {
+            if (soundOn) {
+                jungleSound.pause();
+                soundToggle.textContent = '🔇';
+            } else {
+                jungleSound.play();
+                soundToggle.textContent = '🔊';
+            }
+            soundOn = !soundOn;
+        });
+
+        document.getElementById('goBtn1').addEventListener('click', function() {
+            document.getElementById('goBtn1').style.display = 'none';
+            document.getElementById('goBtn2').style.display = 'block';
+        });
+
+        document.getElementById('goBtn2').addEventListener('click', function() {
+            document.getElementById('goBtn2').style.display = 'none';
+            document.getElementById('enterBtn').style.display = 'block';
+        });
+
+        document.getElementById('enterBtn').addEventListener('click', function() {
+            const display = document.getElementById('display');
+            display.style.display = 'block';
+            setTimeout(() => display.classList.add('show'), 10); // Smooth fade-in
+
+            // Add confetti effect
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+
+            // Show reset button after reveal
+            setTimeout(() => document.getElementById('resetBtn').style.display = 'block', 1000);
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            // Reset the page
+            document.getElementById('goBtn1').style.display = 'block';
+            document.getElementById('goBtn2').style.display = 'none';
+            document.getElementById('enterBtn').style.display = 'none';
+            document.getElementById('resetBtn').style.display = 'none';
+            document.getElementById('display').style.display = 'none';
+            document.getElementById('display').classList.remove('show');
+            // Clear any remaining confetti
+            document.querySelectorAll('.confetti').forEach(c => c.remove());
+        });
+    </script>
+</body>
+</html>
